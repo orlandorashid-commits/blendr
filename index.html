@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blendr — A new smoothie, every morning.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #f5e6f5;
+    --hot: #e83e8c;
+    --hot-dark: #c02070;
+    --purple-text: #7c3aed;
+    --dark: #1a1a1a;
+    --muted: #999;
+    --green: #1dbe8a;
+    --green-dark: #085041;
+    --amber: #fac775;
+    --amber-dark: #412402;
+    --card-bg: #fff;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 99px;
+  }
+
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--pink);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ──────────────────────────────
+     LANDING PAGE
+  ────────────────────────────── */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lp-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+  }
+
+  .lp-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .lp-logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--hot);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+  }
+
+  .lp-signin {
+    background: #fff;
+    border: 1.5px solid var(--dark);
+    border-radius: var(--radius-pill);
+    padding: 9px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .lp-signin:hover { background: #f0e8f0; }
+
+  .lp-hero {
+    padding: 12px 28px 0;
+    flex: 1;
+  }
+
+  .lp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 22px;
+  }
+
+  .lp-headline {
+    font-size: clamp(34px, 9vw, 50px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--dark);
+    margin-bottom: 18px;
+  }
+
+  .lp-headline .word-every {
+    display: inline-block;
+    background: var(--hot);
+    color: #fff;
+    border-radius: var(--radius-pill);
+    padding: 2px 18px 4px;
+    margin: 0 4px;
+    font-style: italic;
+  }
+
+  .lp-headline .word-morning {
+    color: var(--purple-text);
+  }
+
+  .lp-sub {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 380px;
+    margin-bottom: 28px;
+  }
+
+  .lp-ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .btn-hot {
+    background: var(--hot);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 15px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    box-shadow: 3px 3px 0 #1a1a1a;
+  }
+  .btn-hot:hover { background: var(--hot-dark); }
+  .btn-hot:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    background: #fff;
+    color: var(--dark);
+    border: 1.5px solid var(--dark);
+    border-radius: var(--radius-pill);
+    padding: 14px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+    box-shadow: 3px 3px 0 #1a1a1a;
+  }
+  .btn-ghost:hover { background: #f0e8f0; }
+
+  /* floating phone mockup */
+  .lp-phone-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 0 0 40px;
+    position: relative;
+  }
+
+  .lp-phone {
+    width: 260px;
+    background: #fff;
+    border-radius: 28px;
+    border: 2px solid #e0d0e0;
+    padding: 16px;
+    box-shadow: 6px 6px 0 #d0b8d0;
+    position: relative;
+    overflow: visible;
+  }
+
+  .lp-phone-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .lp-phone-top .today-label { font-size: 14px; font-weight: 700; color: var(--dark); }
+
+  .lp-phone-time {
+    background: var(--amber);
+    color: var(--amber-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .lp-phone-grad {
+    height: 150px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #34d399 100%);
+    margin-bottom: 12px;
+  }
+
+  .lp-phone-name { font-size: 17px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+  .lp-phone-sub { font-size: 11px; color: #999; margin-bottom: 10px; }
+
+  .lp-phone-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lp-phone-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .tag-green { background: var(--green); color: var(--green-dark); }
+  .tag-purple { background: #afa9ec; color: #26215c; }
+  .tag-amber { background: var(--amber); color: var(--amber-dark); }
+
+  .lp-you-love {
+    position: absolute;
+    bottom: -18px;
+    left: -30px;
+    background: var(--amber);
+    color: var(--amber-dark);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--dark);
+    box-shadow: 2px 2px 0 var(--dark);
+    white-space: nowrap;
+    transform: rotate(-4deg);
+  }
+
+  /* how it works feature cards */
+  .lp-features {
+    padding: 60px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .lp-feat-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid #ede0ed;
+  }
+
+  .lp-feat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-hot { background: var(--hot); color: #fff; }
+  .icon-purple { background: #7c3aed; color: #fff; }
+  .icon-green { background: var(--green); color: var(--green-dark); }
+
+  .lp-feat-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .lp-feat-card p { font-size: 13px; color: #777; line-height: 1.5; }
+
+  .lp-bottom-cta {
+    padding: 20px 28px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .lp-bottom-cta p { font-size: 13px; color: #aaa; }
+
+  /* ──────────────────────────────
+     MAIN APP (hidden initially)
+  ────────────────────────────── */
+  #mainapp {
+    display: none;
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--pink);
+    position: relative;
+  }
+
+  .screen { display: none; padding-bottom: 90px; }
+  .screen.active { display: block; }
+
+  /* sticky bottom nav */
+  .app-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #ede0ed;
+    padding: 10px 0 16px;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    z-index: 100;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: #bba8bb;
+    cursor: pointer;
+    padding: 4px 14px;
+    border-radius: 12px;
+    transition: color .2s;
+  }
+  .nav-item.active { color: var(--hot); }
+  .nav-item i { font-size: 22px; }
+
+  /* shared components */
+  .section-header {
+    font-size: 10px;
+    font-weight: 700;
+    color: #bba8bb;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin: 22px 20px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .alert-pill {
+    background: #fac775;
+    color: #412402;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+  }
+  .pill-green { background: var(--green); color: var(--green-dark); }
+  .pill-amber { background: var(--amber); color: var(--amber-dark); }
+  .pill-purple { background: #afa9ec; color: #26215c; }
+  .pill-pink { background: #ed93b1; color: #4b1528; }
+  .pill-red { background: #f09595; color: #501313; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .card-white {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    margin: 0 16px;
+    border: 1px solid #ede0ed;
+  }
+
+  /* recipe card */
+  .recipe-grad {
+    height: 185px;
+    border-radius: 20px 20px 0 0;
+    margin: 0 16px;
+  }
+  .grad-orange { background: linear-gradient(135deg, #fb923c 0%, #f43f5e 100%); }
+  .grad-purple { background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #34d399 100%); }
+  .grad-green { background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%); }
+  .grad-sunset { background: linear-gradient(135deg, #f97316 0%, #ec4899 100%); }
+
+  .recipe-body {
+    background: #fff;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    margin: 0 16px;
+    padding: 20px;
+    border: 1px solid #ede0ed;
+    border-top: none;
+  }
+
+  .recipe-title { font-size: 22px; font-weight: 900; color: var(--dark); margin-bottom: 5px; }
+  .recipe-sub { font-size: 13px; color: #999; line-height: 1.5; margin-bottom: 12px; }
+
+  .ing-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5eef5;
+    font-size: 14px;
+  }
+  .ing-row:last-child { border-bottom: none; }
+  .ing-urgent { color: var(--hot); font-weight: 600; }
+
+  .step-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .step-row { display: flex; gap: 12px; align-items: flex-start; }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--hot); color: #fff;
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-text { font-size: 13px; color: #555; line-height: 1.5; padding-top: 3px; }
+
+  .ing-label { font-size: 13px; font-weight: 700; color: var(--dark); margin: 14px 0 4px; }
+
+  /* bottom action row */
+  .action-row { display: flex; gap: 10px; margin-top: 18px; }
+
+  .btn-primary {
+    flex: 1;
+    background: var(--hot);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-primary:hover { background: var(--hot-dark); }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--dark);
+    border: 1.5px solid #d0c0d0;
+    border-radius: var(--radius-pill);
+    padding: 13px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-outline:hover { background: #f8f0f8; }
+  .btn-outline-wide { width: 100%; text-align: center; }
+
+  /* fridge */
+  .fridge-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin: 0 16px 8px;
+    border: 1px solid #ede0ed;
+  }
+  .freshness-bar {
+    flex: 1;
+    height: 5px;
+    background: #f0e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .freshness-fill { height: 100%; border-radius: 3px; }
+  .fresh-green { background: var(--green); }
+  .fresh-amber { background: var(--amber); }
+  .fresh-red { background: var(--hot); }
+
+  /* preference chips */
+  .pref-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid #e0d0e0;
+    border-radius: var(--radius-pill);
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 4px;
+    transition: all .15s;
+    background: #fff;
+    color: var(--dark);
+  }
+  .pref-chip.liked { background: #d4faea; border-color: var(--green); color: var(--green-dark); }
+  .pref-chip.disliked { background: #fce8e8; border-color: var(--hot); color: #4b1528; }
+
+  /* history */
+  .history-card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 0 16px 10px;
+    padding: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border: 1px solid #ede0ed;
+  }
+  .history-grad { width: 54px; height: 54px; border-radius: 12px; flex-shrink: 0; }
+
+  /* goal grid */
+  .goal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .goal-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    border: 1.5px solid #ede0ed;
+    transition: border-color .15s;
+  }
+  .goal-card.active { background: var(--hot); border-color: var(--hot); color: #fff; }
+  .goal-card.active p { color: rgba(255,255,255,0.7); }
+  .goal-card i { font-size: 22px; margin-bottom: 8px; display: block; }
+  .goal-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .goal-card p { font-size: 11px; color: #999; }
+
+  /* grocery */
+  .grocery-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin: 0 16px 8px;
+    cursor: pointer;
+    border: 1px solid #ede0ed;
+    transition: opacity .2s;
+  }
+  .grocery-row.checked { opacity: 0.5; }
+  .check-circle {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid #d0c0d0;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s;
+  }
+  .check-circle.done { background: var(--green); border-color: var(--green); }
+
+  /* kids mode badge */
+  .kids-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f4c0d1; color: #72243e;
+    font-size: 12px; font-weight: 700;
+    padding: 6px 14px; border-radius: var(--radius-pill);
+  }
+
+  /* equipment row */
+  .equip-row { display: flex; gap: 10px; padding: 0 16px; }
+  .equip-card {
+    flex: 1; background: #e8f8f2; border-radius: 16px;
+    padding: 14px; text-align: center;
+    border: 2px solid var(--green);
+  }
+  .equip-card i { font-size: 24px; color: var(--green-dark); display: block; margin-bottom: 6px; }
+  .equip-card h4 { font-size: 13px; font-weight: 700; color: var(--green-dark); }
+  .equip-card span { font-size: 11px; color: #0f6e56; }
+
+  /* alert banner */
+  .alert-banner {
+    background: #fff0f5; border: 1.5px solid #f9c0d4;
+    border-radius: 14px; padding: 12px 14px;
+    margin: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: #72243e; font-weight: 500;
+  }
+  .alert-banner i { font-size: 17px; color: var(--hot); flex-shrink: 0; }
+
+  /* total card */
+  .total-card {
+    background: #fff; border-radius: 16px;
+    margin: 8px 16px; padding: 16px;
+    border: 1px solid #ede0ed;
+  }
+  .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px;
+  }
+
+  /* transition */
+  .fade-in { animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* smoothie scan input area */
+  .scan-area {
+    margin: 0 16px;
+    background: #fff;
+    border-radius: 20px;
+    border: 2px dashed #e0d0e0;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .scan-area i { font-size: 36px; color: #d0b8d0; display: block; margin-bottom: 8px; }
+  .scan-area p { font-size: 13px; color: #bba8bb; }
+
+  /* star rating */
+  .stars { display: flex; gap: 2px; }
+  .star { font-size: 14px; color: #d0c0d0; }
+  .star.lit { color: var(--amber); }
+
+  @media (max-width: 480px) {
+    .lp-hero { padding: 10px 20px 0; }
+    .lp-nav { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     LANDING PAGE
+════════════════════════════ -->
+<div id="landing">
+  <nav class="lp-nav">
+    <div class="lp-logo">
+      <div class="lp-logo-icon"><i class="ti ti-blend" aria-hidden="true"></i></div>
+      Blendr
+    </div>
+    <button class="lp-signin" onclick="enterApp()">Sign in</button>
+  </nav>
+
+  <section class="lp-hero">
+    <div class="lp-badge">
+      <i class="ti ti-leaf" aria-hidden="true"></i>
+      Fresh every morning
+    </div>
+
+    <h1 class="lp-headline">
+      A new smoothie,<span class="word-every">every</span><br>
+      <span class="word-morning">morning.</span>
+    </h1>
+
+    <p class="lp-sub">
+      Tell Blendr what you love, what's in your kitchen and how you want to feel — we'll mix you a custom recipe before the kettle's even on.
+    </p>
+
+    <div class="lp-ctas">
+      <button class="btn-hot" onclick="enterApp()">Blend my morning</button>
+      <button class="btn-ghost" onclick="scrollToFeatures()">How it works</button>
+    </div>
+  </section>
+
+  <div class="lp-phone-wrap">
+    <div class="lp-phone">
+      <div class="lp-phone-top">
+        <span class="today-label">Today</span>
+        <span class="lp-phone-time">8:02 AM</span>
+      </div>
+      <div class="lp-phone-grad"></div>
+      <div style="margin-top:12px;">
+        <div class="lp-phone-name">Pink Sunrise Glow</div>
+        <div class="lp-phone-sub">Strawberry · banana · oat milk · chia · a whisper of vanilla</div>
+        <div class="lp-phone-tags">
+          <span class="lp-phone-tag tag-green">+ fiber</span>
+          <span class="lp-phone-tag tag-purple">energy</span>
+          <span class="lp-phone-tag tag-amber">5 min</span>
+        </div>
+      </div>
+      <div class="lp-you-love">you'll love this 💛</div>
+    </div>
+  </div>
+
+  <div class="lp-features" id="features">
+    <div class="lp-feat-card">
+      <div class="lp-feat-icon icon-hot"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+      <div>
+        <h3>Tell us your taste</h3>
+        <p>Loves, dislikes, health goals — even spirulina or maca if that's your thing.</p>
+      </div>
+    </div>
+    <div class="lp-feat-card">
+      <div class="lp-feat-icon icon-purple"><i class="ti ti-fridge" aria-hidden="true"></i></div>
+      <div>
+        <h3>Use what you have</h3>
+        <p>Add what's in your kitchen — snap a photo and Blendr designs around it. We'll even tell you when your mango's about to turn.</p>
+      </div>
+    </div>
+    <div class="lp-feat-card">
+      <div class="lp-feat-icon icon-green"><i class="ti ti-mood-smile" aria-hidden="true"></i></div>
+      <div>
+        <h3>Made for kids too</h3>
+        <p>Flip on Kid Mode for gentle, sweeter blends little ones actually drink.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lp-bottom-cta">
+    <button class="btn-hot" onclick="enterApp()" style="width:100%;max-width:340px;">Get started — it's free</button>
+    <p>No account needed to try your first smoothie.</p>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     MAIN APP
+════════════════════════════ -->
+<div id="mainapp">
+
+  <!-- TODAY SCREEN -->
+  <div class="screen active" id="screen-home">
+    <div style="padding:22px 16px 0;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div style="font-size:10px;font-weight:700;color:#bba8bb;letter-spacing:.1em;text-transform:uppercase;">Saturday, June 13</div>
+          <h1 style="font-size:28px;font-weight:900;line-height:1.15;margin-top:3px;">Good morning,<br>Orlando.</h1>
+          <p style="font-size:13px;color:#bba8bb;margin-top:4px;">Here's what you're blending today.</p>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button onclick="goScreen('kids')" style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #ede0ed;display:flex;align-items:center;justify-content:center;cursor:pointer;" aria-label="Kids mode">
+            <i class="ti ti-mood-smile" style="font-size:18px;color:var(--hot);" aria-hidden="true"></i>
+          </button>
+          <button style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #ede0ed;display:flex;align-items:center;justify-content:center;cursor:pointer;" aria-label="Settings">
+            <i class="ti ti-settings" style="font-size:18px;color:#888;" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="alert-banner">
+        <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+        Your mango looked ripe 2 days ago — use it in today's blend!
+      </div>
+    </div>
+
+    <div class="recipe-grad grad-orange" style="margin-top:4px;"></div>
+    <div class="recipe-body">
+      <h2 class="recipe-title">Golden Mango Sunrise</h2>
+      <p class="recipe-sub">A creamy, energy-boosting blend with a spicy ginger kick and hidden greens. Blender + juicer combo.</p>
+      <div class="tag-row" style="margin-bottom:16px;">
+        <span class="pill pill-amber">⏱ 5 min</span>
+        <span class="pill pill-green">High fiber</span>
+        <span class="pill pill-purple">Anti-inflammatory</span>
+        <span class="pill pill-pink">Post-workout</span>
+      </div>
+
+      <div class="ing-label">Ingredients</div>
+      <div class="ing-row"><span style="color:#555;">frozen strawberries</span><span style="color:#bba8bb;">1 cup</span></div>
+      <div class="ing-row"><span style="color:#555;">ripe mango</span><span class="ing-urgent">½ cup — use now!</span></div>
+      <div class="ing-row"><span style="color:#555;">vanilla yogurt</span><span style="color:#bba8bb;">½ cup</span></div>
+      <div class="ing-row"><span style="color:#555;">fresh spinach</span><span style="color:#bba8bb;">1 handful</span></div>
+      <div class="ing-row"><span style="color:#555;">almond milk</span><span style="color:#bba8bb;">1.5 cups</span></div>
+      <div class="ing-row"><span style="color:#555;">fresh ginger</span><span style="color:#bba8bb;">½ inch knob</span></div>
+      <div class="ing-row"><span style="color:#555;">chia seeds</span><span style="color:#bba8bb;">1 tbsp</span></div>
+      <div class="ing-row"><span style="color:#555;">spirulina powder</span><span style="color:#bba8bb;">½ tsp</span></div>
+
+      <div class="ing-label" style="margin-top:18px;">Steps</div>
+      <div class="step-wrap" style="margin-bottom:4px;">
+        <div class="step-row"><div class="step-num">1</div><div class="step-text">Juice the ginger and oranges in your juicer. Set juice aside.</div></div>
+        <div class="step-row"><div class="step-num">2</div><div class="step-text">Add spinach and almond milk to blender; pulse until smooth.</div></div>
+        <div class="step-row"><div class="step-num">3</div><div class="step-text">Add mango, strawberries, yogurt, spirulina, and the fresh juice.</div></div>
+        <div class="step-row"><div class="step-num">4</div><div class="step-text">Blend on high until creamy and vibrant, about 45 seconds.</div></div>
+        <div class="step-row"><div class="step-num">5</div><div class="step-text">Stir in chia seeds; let sit 2 min to thicken. Pour and enjoy.</div></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="alert('Generating a new recipe based on your fridge...')">Give me another</button>
+        <button class="btn-outline" onclick="logSmothie()">I made it ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIDGE SCREEN -->
+  <div class="screen" id="screen-fridge">
+    <div style="padding:22px 16px 14px;">
+      <h1 style="font-size:24px;font-weight:900;">My fridge</h1>
+      <p style="font-size:13px;color:#bba8bb;margin-top:3px;">Freshness tracked from your last photo scan.</p>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn-primary" style="flex:1;font-size:14px;padding:12px;" onclick="alert('Camera scan coming soon — point it at your fruit or fridge!')">
+          <i class="ti ti-camera" aria-hidden="true"></i> Scan fridge
+        </button>
+        <button class="btn-outline" onclick="alert('Add an item manually')">+ Add item</button>
+      </div>
+    </div>
+
+    <div class="section-header">Use soon <span class="alert-pill">2 alerts</span></div>
+    <div class="fridge-item">
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">Mango</div>
+        <div style="font-size:11px;color:var(--hot);">Looked ripe when scanned — 2 days ago</div>
+      </div>
+      <div class="freshness-bar"><div class="freshness-fill fresh-red" style="width:18%;"></div></div>
+      <span class="pill pill-red" style="font-size:10px;">urgent</span>
+    </div>
+    <div class="fridge-item">
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">Oranges (3)</div>
+        <div style="font-size:11px;color:#c08040;">Added 9 days ago</div>
+      </div>
+      <div class="freshness-bar"><div class="freshness-fill fresh-amber" style="width:35%;"></div></div>
+      <span class="pill pill-amber" style="font-size:10px;">soon</span>
+    </div>
+
+    <div class="section-header">Fresh</div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Frozen strawberries</div><div style="font-size:11px;color:#bba8bb;">3 days ago · ~2 cups est.</div></div>
+      <div class="freshness-bar"><div class="freshness-fill fresh-green" style="width:88%;"></div></div>
+    </div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Almond milk</div><div style="font-size:11px;color:#bba8bb;">1 day ago · ~half carton</div></div>
+      <div class="freshness-bar"><div class="freshness-fill fresh-green" style="width:92%;"></div></div>
+    </div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Fresh spinach</div><div style="font-size:11px;color:#bba8bb;">2 days ago</div></div>
+      <div class="freshness-bar"><div class="freshness-fill fresh-green" style="width:75%;"></div></div>
+    </div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Vanilla yogurt</div><div style="font-size:11px;color:#bba8bb;">4 days ago</div></div>
+      <div class="freshness-bar"><div class="freshness-fill fresh-green" style="width:70%;"></div></div>
+    </div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Bananas (4)</div><div style="font-size:11px;color:#bba8bb;">5 days ago · 2 frozen</div></div>
+      <div class="freshness-bar"><div class="freshness-fill fresh-green" style="width:60%;"></div></div>
+    </div>
+
+    <div class="section-header">Supplements</div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Spirulina powder</div><div style="font-size:11px;color:#bba8bb;">½ tsp per serving · shelf stable</div></div>
+      <i class="ti ti-leaf" style="font-size:18px;color:var(--green);" aria-hidden="true"></i>
+    </div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Maca powder</div><div style="font-size:11px;color:#bba8bb;">1 tsp per serving · shelf stable</div></div>
+      <i class="ti ti-leaf" style="font-size:18px;color:var(--green);" aria-hidden="true"></i>
+    </div>
+    <div class="fridge-item">
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;">Chia seeds</div><div style="font-size:11px;color:#bba8bb;">1 tbsp per serving · shelf stable</div></div>
+      <i class="ti ti-leaf" style="font-size:18px;color:var(--green);" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <!-- TASTE / PREFS SCREEN -->
+  <div class="screen" id="screen-prefs">
+    <div style="padding:22px 16px 14px;">
+      <h1 style="font-size:24px;font-weight:900;">Your taste</h1>
+      <p style="font-size:13px;color:#bba8bb;margin-top:3px;">The more you tell us, the better your blends.</p>
+    </div>
+
+    <div class="section-header">Goal</div>
+    <div class="goal-grid">
+      <div class="goal-card active" onclick="selectGoal(this)">
+        <i class="ti ti-bolt" aria-hidden="true"></i>
+        <h4>Morning energy</h4>
+        <p>Current goal</p>
+      </div>
+      <div class="goal-card" onclick="selectGoal(this)">
+        <i class="ti ti-scale" aria-hidden="true"></i>
+        <h4>Weight management</h4>
+        <p>Low cal, high satiety</p>
+      </div>
+      <div class="goal-card" onclick="selectGoal(this)">
+        <i class="ti ti-run" aria-hidden="true"></i>
+        <h4>Post-workout</h4>
+        <p>Protein + recovery</p>
+      </div>
+      <div class="goal-card" onclick="selectGoal(this)">
+        <i class="ti ti-heart" aria-hidden="true"></i>
+        <h4>Gut health</h4>
+        <p>Fiber + probiotics</p>
+      </div>
+    </div>
+
+    <div class="section-header">Equipment</div>
+    <div class="equip-row">
+      <div class="equip-card">
+        <i class="ti ti-tools-kitchen-2" aria-hidden="true"></i>
+        <h4>Blender</h4>
+        <span>Active</span>
+      </div>
+      <div class="equip-card">
+        <i class="ti ti-droplet" aria-hidden="true"></i>
+        <h4>Juicer</h4>
+        <span>Active</span>
+      </div>
+    </div>
+
+    <div class="section-header">Likes</div>
+    <div style="padding:0 16px 4px;">
+      <span class="pref-chip liked"><i class="ti ti-heart" style="font-size:13px;"></i> mango</span>
+      <span class="pref-chip liked"><i class="ti ti-heart" style="font-size:13px;"></i> ginger</span>
+      <span class="pref-chip liked"><i class="ti ti-heart" style="font-size:13px;"></i> strawberry</span>
+      <span class="pref-chip liked"><i class="ti ti-heart" style="font-size:13px;"></i> spinach</span>
+      <span class="pref-chip liked"><i class="ti ti-heart" style="font-size:13px;"></i> spirulina</span>
+      <button class="pref-chip" onclick="alert('Add a like...')">+ add</button>
+    </div>
+
+    <div class="section-header">Dislikes</div>
+    <div style="padding:0 16px 4px;">
+      <span class="pref-chip disliked"><i class="ti ti-x" style="font-size:13px;"></i> kale</span>
+      <span class="pref-chip disliked"><i class="ti ti-x" style="font-size:13px;"></i> beet</span>
+      <span class="pref-chip disliked"><i class="ti ti-x" style="font-size:13px;"></i> celery</span>
+      <button class="pref-chip" onclick="alert('Add a dislike...')">+ add</button>
+    </div>
+
+    <div class="section-header">Smoothie history</div>
+    <div class="history-card">
+      <div class="history-grad grad-orange"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">Golden Mango Sunrise</div>
+        <div style="font-size:11px;color:#bba8bb;">June 12 · blender + juicer</div>
+        <div class="stars" style="margin-top:5px;">
+          <span class="star lit">★</span><span class="star lit">★</span><span class="star lit">★</span><span class="star lit">★</span><span class="star">★</span>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#bba8bb;text-align:right;">Made it!</div>
+    </div>
+    <div class="history-card">
+      <div class="history-grad grad-purple"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">Berry Brain Boost</div>
+        <div style="font-size:11px;color:#bba8bb;">June 11 · blender only</div>
+        <div class="stars" style="margin-top:5px;">
+          <span class="star lit">★</span><span class="star lit">★</span><span class="star lit">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#bba8bb;text-align:right;max-width:80px;font-style:italic;">"a bit too thick"</div>
+    </div>
+    <div class="history-card">
+      <div class="history-grad grad-green"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;">Green Morning Reset</div>
+        <div style="font-size:11px;color:#bba8bb;">June 10 · juicer only</div>
+        <div class="stars" style="margin-top:5px;">
+          <span class="star lit">★</span><span class="star lit">★</span><span class="star lit">★</span><span class="star lit">★</span><span class="star lit">★</span>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#bba8bb;text-align:right;">Made it!</div>
+    </div>
+    <div style="padding:8px 16px 0;">
+      <button class="btn-outline btn-outline-wide">View full history →</button>
+    </div>
+  </div>
+
+  <!-- GROCERY SCREEN -->
+  <div class="screen" id="screen-grocery">
+    <div style="padding:22px 16px 14px;">
+      <h1 style="font-size:24px;font-weight:900;">Grocery list</h1>
+      <p style="font-size:13px;color:#bba8bb;margin-top:3px;">One smoothie every morning · weekly restock</p>
+      <div style="background:#e8f8f2;border-radius:14px;padding:12px 14px;margin-top:12px;display:flex;align-items:center;gap:10px;">
+        <i class="ti ti-sparkles" style="font-size:16px;color:var(--green-dark);" aria-hidden="true"></i>
+        <span style="font-size:13px;color:var(--green-dark);font-weight:600;">Optimized for morning energy · uses what you have</span>
+      </div>
+    </div>
+
+    <div class="section-header">Produce — restock</div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Mangoes</div><div style="font-size:11px;color:#bba8bb;">3–4 ripe · use within 2 days of buying</div></div>
+      <div style="font-size:12px;color:#bba8bb;">~$3.50</div>
+    </div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Frozen strawberries</div><div style="font-size:11px;color:#bba8bb;">16 oz bag</div></div>
+      <div style="font-size:12px;color:#bba8bb;">~$4.99</div>
+    </div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Bananas</div><div style="font-size:11px;color:#bba8bb;">5–6 · freeze 2 for backup</div></div>
+      <div style="font-size:12px;color:#bba8bb;">~$1.29</div>
+    </div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Baby spinach</div><div style="font-size:11px;color:#bba8bb;">5 oz bag</div></div>
+      <div style="font-size:12px;color:#bba8bb;">~$3.49</div>
+    </div>
+
+    <div class="section-header">Dairy & milk</div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Unsweetened almond milk</div><div style="font-size:11px;color:#bba8bb;">Half gallon</div></div>
+      <div style="font-size:12px;color:#bba8bb;">~$3.79</div>
+    </div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Plain Greek yogurt</div><div style="font-size:11px;color:#bba8bb;">32 oz</div></div>
+      <div style="font-size:12px;color:#bba8bb;">~$5.49</div>
+    </div>
+
+    <div class="section-header">Supplements — recommended</div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;">Spirulina powder</div>
+        <div style="font-size:11px;color:#bba8bb;">Running low · boosts energy + protein</div>
+      </div>
+      <div style="font-size:12px;color:#bba8bb;">~$12.99</div>
+    </div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;">Chia seeds</div>
+        <div style="font-size:11px;color:#bba8bb;">12 oz · fiber + omega-3</div>
+      </div>
+      <div style="font-size:12px;color:#bba8bb;">~$6.99</div>
+    </div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;">Maca powder</div>
+        <div style="font-size:11px;color:#bba8bb;">Try it — energy + hormonal balance</div>
+      </div>
+      <span class="pill pill-green" style="font-size:10px;">new</span>
+    </div>
+    <div class="grocery-row" onclick="toggleCheck(this)">
+      <div class="check-circle"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;">Fresh ginger root</div>
+        <div style="font-size:11px;color:#bba8bb;">Small piece · anti-inflammatory</div>
+      </div>
+      <div style="font-size:12px;color:#bba8bb;">~$1.50</div>
+    </div>
+
+    <div class="total-card">
+      <div class="total-row">
+        <span style="font-size:13px;color:#bba8bb;">Estimated weekly total</span>
+        <span style="font-size:20px;font-weight:900;">~$44</span>
+      </div>
+      <div style="font-size:11px;color:#bba8bb;">About $6.30 per morning smoothie</div>
+    </div>
+    <div style="padding:4px 16px 0;">
+      <button class="btn-outline btn-outline-wide" onclick="alert('Regenerating list based on this week\'s plan...')">Regenerate for this week →</button>
+    </div>
+  </div>
+
+  <!-- KIDS SCREEN -->
+  <div class="screen" id="screen-kids">
+    <div style="padding:22px 16px 0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div class="kids-badge"><i class="ti ti-mood-smile" aria-hidden="true"></i> Kid mode on</div>
+        <button onclick="goScreen('home')" style="background:transparent;border:none;font-size:12px;color:#bba8bb;cursor:pointer;font-weight:600;">Switch to adult →</button>
+      </div>
+      <h1 style="font-size:24px;font-weight:900;line-height:1.2;">Smoothies kids<br>actually drink.</h1>
+      <p style="font-size:13px;color:#bba8bb;margin-top:4px;">Gentle, sweet, and secretly healthy.</p>
+    </div>
+
+    <div style="margin:14px 0 0;">
+      <div class="recipe-grad grad-purple" style="height:140px;"></div>
+      <div class="recipe-body" style="border-radius:0 0 20px 20px;">
+        <h2 class="recipe-title" style="font-size:18px;">Pink Sunrise Glow</h2>
+        <p class="recipe-sub" style="font-size:12px;">Strawberry · banana · oat milk · chia · a whisper of vanilla</p>
+        <div class="tag-row" style="margin-bottom:12px;">
+          <span class="pill pill-amber">⏱ 5 min</span>
+          <span class="pill pill-green">+ fiber</span>
+          <span class="pill pill-purple">energy</span>
+        </div>
+        <div style="background:#fbeaf0;border-radius:12px;padding:11px 13px;margin-bottom:14px;">
+          <div style="font-size:12px;color:#993556;font-weight:600;display:flex;align-items:center;gap:6px;">
+            <i class="ti ti-eye-off" style="font-size:14px;" aria-hidden="true"></i>
+            Hidden veggies: ½ cup cauliflower — they won't taste it!
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="btn-primary" onclick="alert('Finding another kid-friendly smoothie...')">Give me another</button>
+          <button class="btn-outline" onclick="alert('Logged!')">Made it ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">More kid picks this week</div>
+    <div class="history-card">
+      <div class="history-grad" style="background:linear-gradient(135deg,#f97316,#fbbf24);"></div>
+      <div>
+        <div style="font-size:14px;font-weight:700;">Tropical Sunshine</div>
+        <div style="font-size:11px;color:#bba8bb;">Mango · pineapple · coconut milk · 1 min oats</div>
+      </div>
+    </div>
+    <div class="history-card">
+      <div class="history-grad" style="background:linear-gradient(135deg,#a78bfa,#f9a8d4);"></div>
+      <div>
+        <div style="font-size:14px;font-weight:700;">Purple Power</div>
+        <div style="font-size:11px;color:#bba8bb;">Blueberry · banana · oat milk · hidden spinach</div>
+      </div>
+    </div>
+    <div class="history-card">
+      <div class="history-grad" style="background:linear-gradient(135deg,#34d399,#06b6d4);"></div>
+      <div>
+        <div style="font-size:14px;font-weight:700;">Green Monster (the fun kind)</div>
+        <div style="font-size:11px;color:#bba8bb;">Banana · spinach · honey · vanilla · oat milk</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- bottom nav -->
+  <nav class="app-nav" aria-label="Main navigation">
+    <div class="nav-item active" id="nav-home" onclick="goScreen('home')" role="button" tabindex="0">
+      <i class="ti ti-home" aria-hidden="true"></i>
+      <span>Today</span>
+    </div>
+    <div class="nav-item" id="nav-fridge" onclick="goScreen('fridge')" role="button" tabindex="0">
+      <i class="ti ti-fridge" aria-hidden="true"></i>
+      <span>Fridge</span>
+    </div>
+    <div class="nav-item" id="nav-prefs" onclick="goScreen('prefs')" role="button" tabindex="0">
+      <i class="ti ti-heart" aria-hidden="true"></i>
+      <span>Taste</span>
+    </div>
+    <div class="nav-item" id="nav-grocery" onclick="goScreen('grocery')" role="button" tabindex="0">
+      <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+      <span>Shop</span>
+    </div>
+    <div class="nav-item" id="nav-kids" onclick="goScreen('kids')" role="button" tabindex="0">
+      <i class="ti ti-mood-smile" aria-hidden="true"></i>
+      <span>Kids</span>
+    </div>
+  </nav>
+</div>
+
+<script>
+  function enterApp() {
+    const landing = document.getElementById('landing');
+    const app = document.getElementById('mainapp');
+    landing.style.transition = 'opacity .3s';
+    landing.style.opacity = '0';
+    setTimeout(() => {
+      landing.style.display = 'none';
+      app.style.display = 'block';
+      app.classList.add('fade-in');
+    }, 300);
+  }
+
+  function scrollToFeatures() {
+    document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function goScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const s = document.getElementById('screen-' + id);
+    if (s) { s.classList.add('active'); s.classList.add('fade-in'); setTimeout(() => s.classList.remove('fade-in'), 400); }
+    const n = document.getElementById('nav-' + id);
+    if (n) n.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleCheck(row) {
+    const circle = row.querySelector('.check-circle');
+    const done = circle.classList.toggle('done');
+    if (done) {
+      circle.innerHTML = '<i class="ti ti-check" style="font-size:13px;color:#fff;"></i>';
+      row.classList.add('checked');
+    } else {
+      circle.innerHTML = '';
+      row.classList.remove('checked');
+    }
+  }
+
+  function selectGoal(card) {
+    document.querySelectorAll('.goal-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  }
+
+  function logSmothie() {
+    const btn = event.currentTarget;
+    btn.textContent = 'Logged! ✓';
+    btn.style.background = '#e8f8f2';
+    btn.style.borderColor = 'var(--green)';
+    btn.style.color = 'var(--green-dark)';
+    setTimeout(() => {
+      btn.textContent = 'I made it ✓';
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+    }, 2000);
+  }
+</script>
+</body>
+</html>
